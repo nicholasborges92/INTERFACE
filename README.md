@@ -26,10 +26,17 @@ Conteúdo do repositório
 •index.html — estrutura da interface
 •README.md — descrição e instruções do projeto.
 
-
 Limitações
 
-A interface é um demonstrador local. Os resultados dependem dos dados, regras e mapeamentos fornecidos. A ferramenta não valida de forma independente os quantitativos, as composições, os preços ou o orçamento total. A aplicação em outros projetos, regiões, bases de custos ou versões de software não foi validada pelo estudo de caso.
+A interface é um demonstrador local para consulta de dados e organização preliminar de quantitativos e custos de terraplenagem. As sugestões de composição e os valores apresentados dependem dos dados, mapeamentos e critérios incorporados à aplicação. Eles não substituem a análise técnica nem constituem validação independente de quantitativos, composições, preços ou orçamento.
+
+A demonstração foi feita em um estudo de caso. A aplicação em outros projetos, regiões, bases de custos ou versões de software não foi validada. Confira as unidades, os critérios de medição, as condições de execução e a compatibilidade dos preços antes de utilizar os resultados.
+
+A recomendação opcional por IA depende de um serviço de backend que responda a `POST /api/recommend`. Esse serviço não está incluído neste repositório. Sem ele, a recomendação por IA não estará disponível; os recursos locais da interface podem ser usados separadamente.
+
+## Licença
+
+Este repositório ainda não possui uma licença de uso definida. O acesso público ao código não deve ser interpretado como autorização para reutilizá-lo, modificá-lo ou redistribuí-lo.
 
 Repositório relacionado
 
