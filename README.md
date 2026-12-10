@@ -23,7 +23,7 @@ Conteúdo do repositório
 
 • styles.css — estilos.
 • app.js — lógica da aplicação e dados incorporados no HTML original.
-•interface_orcamentacao_terraplanagem_versão_27 — estrutura da interface
+•index.html — estrutura da interface
 •README.md — descrição e instruções do projeto.
 
 
