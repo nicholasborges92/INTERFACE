@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Interface local de apoio à consulta de dados SICRO e NBR 15965 e à organização preliminar de quantitativos e custos de terraplenagem."
+    />
+    <title>Interface de Orçamentação de Serviços de Terraplanagem</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topline">
+        <div class="brand">
+          <div class="mark">NLP</div>
+          <span>BASE DE CONHECIMENTO · TERRAPLENAGEM</span>
+        </div>
+        <div class="source">DATASET_NLP + SICRO RJ · Janeiro/2026</div>
+      </header>
+      <section class="hero">
+        <div class="eyebrow">Consulta de dados semânticos</div>
+        <h1>Interface de Orçamentação de Serviços de Terraplanagem</h1>
+        <p>
+          Explore as correspondências entre composições SICRO, insumos e
+          classificações da ABNT NBR 15965, agora com custos unitários
+          referenciais do SICRO RJ — janeiro/2026.
+        </p>
+        <div class="hero-meta">
+          <span class="pill">Composições SICRO</span
+          ><span class="pill">Classificação NBR 15965</span
+          ><span class="pill">Busca e filtros locais</span>
+        </div>
+      </section>
+      <nav class="main-tabs">
+        <button class="main-tab active" data-view="dataset">
+          CORRESPONDÊNCIA</button
+        ><button class="main-tab" data-view="costs">Custos SICRO</button
+        ><button class="main-tab" data-view="nbr">
+          <span class="budget-icon">▦</span>Tabelas NBR 15965</button
+        ><button class="main-tab budget-tab" data-view="budget">
+          <span class="budget-icon">＋</span>Orçamento direto
+        </button>
+      </nav>
+      <section id="datasetView">
+        <section aria-label="Resumo do conjunto de dados" class="stats">
+          <div class="stat">
+            <span>Registros</span><strong id="statRecords">—</strong>
+          </div>
+          <div class="stat">
+            <span>Composições</span><strong id="statComps">—</strong>
+          </div>
+          <div class="stat">
+            <span>Insumos distintos</span><strong id="statInputs">—</strong>
+          </div>
+          <div class="stat">
+            <span>Subgrupos identificados</span
+            ><strong id="statGroups">—</strong>
+          </div>
+        </section>
+        <section class="layout">
+          <aside class="filters">
+            <div class="filter-head">
+              <h2>Refinar consulta</h2>
+              <button class="reset" id="reset">Limpar</button>
+            </div>
+            <div class="filter-grid">
+              <div class="field">
+                <label for="fSub">Subgrupo SICRO</label
+                ><select id="fSub">
+                  <option value="">Todos os subgrupos</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fClass">Classificação NBR</label
+                ><select id="fClass">
+                  <option value="">Todas as classificações</option>
+                </select>
+              </div>
+            </div>
+            <div class="filter-note">
+              Os filtros podem ser combinados. A busca textual percorre códigos,
+              descrições, insumos e classificação.
+            </div>
+          </aside>
+          <section class="results">
+            <div class="tools">
+              <div class="search-wrap">
+                <input
+                  aria-label="Buscar registros"
+                  class="searchbox"
+                  id="search"
+                  placeholder="Buscar por serviço, código, classificação ou classe…"
+                  type="search"
+                />
+              </div>
+              <span class="count" id="count"></span
+              ><button class="export" id="export">Exportar CSV</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Código SICRO</th>
+                    <th>Serviço</th>
+                    <th>Subgrupo</th>
+                    <th>Classificação 1S · Serviço</th>
+                    <th>Classificação 1F · Fase</th>
+                    <th>Custo unitário · RJ 01/2026</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+              <div class="empty" hidden="" id="empty">
+                Nenhum registro corresponde aos filtros selecionados.
+              </div>
+            </div>
+            <div class="pagination">
+              <span id="range"></span>
+              <div class="pages">
+                <button id="prev">‹ Anterior</button><span id="pageLabel"></span
+                ><button id="next">Próxima ›</button>
+              </div>
+            </div>
+          </section>
+        </section>
+      </section>
+      <section hidden="" id="costView">
+        <div class="cost-panel">
+          <div class="cost-intro">
+            <div>
+              <h2>Relatórios de custos SICRO</h2>
+              <p>
+                Valores referenciais do Rio de Janeiro; use as abas para
+                consultar cada relatório incorporado.
+              </p>
+            </div>
+            <span class="base-badge">RJ · Janeiro/2026</span>
+          </div>
+          <div class="cost-tabs" id="costTabs"></div>
+          <div class="cost-tools">
+            <input
+              id="costSearch"
+              placeholder="Buscar por código ou descrição…"
+              type="search"
+            /><span class="count" id="costCount"></span
+            ><button class="export" id="costExport">Exportar CSV</button>
+          </div>
+          <div class="cost-table-wrap">
+            <table class="cost-table">
+              <thead id="costHead"></thead>
+              <tbody id="costRows"></tbody>
+            </table>
+            <div class="empty" hidden="" id="costEmpty">
+              Nenhum registro encontrado.
+            </div>
+          </div>
+          <div class="note" id="costNote"></div>
+        </div>
+      </section>
+      <section hidden="" id="nbrView">
+        <div class="cost-panel nbr-panel">
+          <div class="cost-intro">
+            <div>
+              <div class="eyebrow">
+                CLASSIFICAÇÃO DA INFORMAÇÃO DA CONSTRUÇÃO
+              </div>
+              <h2>Consulta das tabelas ABNT NBR 15965</h2>
+              <p>
+                Índice das partes e exploração das classificações NBR presentes
+                na base de orçamento.
+              </p>
+            </div>
+            <span class="base-badge">Partes 1, 2, 3, 4 e 7 enviadas</span>
+          </div>
+          <div class="budget-caveat">
+            <b>Escopo do conteúdo:</b> índice pesquisável de códigos de todas as
+            classes das partes 3, 4 e 7 com extração textual legível. A
+            interface relaciona os códigos ao DATASET_NLP quando há
+            correspondência. As partes 1 e 2 vieram como PDFs sem camada textual
+            legível; as partes 5 e 6 não foram anexadas.
+          </div>
+          <div class="nbr-part-grid" id="nbrPartGrid"></div>
+          <div class="nbr-browser">
+            <h3>Classificações encontradas na base</h3>
+            <div class="nbr-controls">
+              <input
+                aria-label="Buscar classificação NBR"
+                id="nbrSearch"
+                placeholder="Buscar código ou item relacionado…"
+                type="search"
+              /><select id="nbrTableFilter">
+                <option value="">Todas as classes legíveis</option>
+                <option value="1F">1F · Fases</option>
+                <option value="1S">1S · Serviços</option>
+                <option value="1D">1D · Disciplinas</option>
+                <option value="2C">2C · Produtos</option>
+                <option value="2N">2N · Funções</option>
+                <option value="2Q">2Q · Equipamentos</option>
+                <option value="5I">
+                  5I · Informação da construção
+                </option></select
+              ><span class="count" id="nbrCount"></span>
+            </div>
+            <div class="cost-table-wrap">
+              <table class="cost-table nbr-table">
+                <thead>
+                  <tr>
+                    <th>Parte / classe</th>
+                    <th>Código classificatório</th>
+                    <th>Nome do item NBR</th>
+                    <th>Item associado na base SICRO/NLP</th>
+                  </tr>
+                </thead>
+                <tbody id="nbrRows"></tbody>
+              </table>
+              <div class="empty" hidden="" id="nbrEmpty">
+                Nenhuma classificação corresponde à busca.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section hidden="" id="budgetView">
+        <div class="cost-panel budget-panel">
+          <div class="cost-intro">
+            <div>
+              <div class="eyebrow budget-eyebrow">
+                QUANTITATIVOS → CUSTOS DIRETOS
+              </div>
+              <h2>Montar orçamento a partir do QTO</h2>
+              <p>
+                Informe a família Civil 3D (F01–F16), descrição, unidade e
+                quantidade. A interface traduz a família para subgrupos SICRO e
+                pede os dados técnicos que faltarem antes de selecionar uma
+                composição.
+              </p>
+            </div>
+            <span class="base-badge">RJ · Janeiro/2026</span>
+          </div>
+          <div class="budget-caveat">
+            <b>Revisão técnica necessária.</b> As sugestões são locais, baseadas
+            em subgrupo, descrição e unidade — não são validação automática do
+            serviço. Itens sem preço compatível ficam sem custo; não há preços
+            ou composições inventados.
+          </div>
+          <div class="budget-caveat">
+            <b>Recomendação assistida por IA (opcional).</b> Requer o serviço
+            local ativo. A IA compara composições SICRO da mesma unidade,
+            inclusive fora do subgrupo informado; preços e cálculos continuam na
+            interface. A sugestão só é aplicada após confirmação do usuário.
+          </div>
+          <div class="upload-box" id="budgetDrop">
+            <div class="upload-mark">↑</div>
+            <div>
+              <strong
+                >Solte aqui a planilha de quantitativos do Civil 3D</strong
+              >
+              <p>
+                Excel (.xlsx) ou CSV. A planilha do Civil 3D com cabeçalhos
+                ITEM, DESCRIÇÃO, UNID. e QUANTIDADE é reconhecida
+                automaticamente; também aceita Código/Família, Descrição,
+                Unidade e Quantidade. Para transporte, inclua DMT e tipo de
+                caminho quando disponíveis. A planilha é lida localmente.
+              </p>
+            </div>
+            <label class="upload-button" for="budgetFile"
+              >Selecionar planilha</label
+            ><input
+              accept=".xlsx,.csv,.tsv,text/csv"
+              hidden=""
+              id="budgetFile"
+              type="file"
+            />
+          </div>
+          <div class="budget-mapping" hidden="" id="budgetMapping">
+            <div class="mapping-title">
+              <div>
+                <strong>Conferir identificação das colunas</strong
+                ><small id="budgetFileName"></small>
+              </div>
+              <button class="export" id="budgetAnalyze">
+                Confirmar colunas e interpretar quantitativos
+              </button>
+            </div>
+            <div class="mapping-grid">
+              <label
+                >Família/Código Civil 3D ou subgrupo SICRO<select
+                  id="mapSub"
+                ></select></label
+              ><label>Descrição do serviço<select id="mapDesc"></select></label
+              ><label>Unidade<select id="mapUnit"></select></label
+              ><label>Quantidade<select id="mapQty"></select></label>
+            </div>
+            <div class="note">
+              O código F01–F16 é reconhecido e convertido para os subgrupos
+              SICRO da matriz de relacionamento. Se uma família puder
+              corresponder a mais de um subgrupo, escolha o escopo técnico; o
+              sistema não presume transporte, equipamento, DMT ou material.
+            </div>
+          </div>
+          <div class="budget-criteria" hidden="" id="budgetCriteria"></div>
+          <div hidden="" id="budgetResults">
+            <div class="budget-summary">
+              <div class="budget-stat">
+                <small>Itens importados</small><b id="budgetItems">0</b>
+              </div>
+              <div class="budget-stat">
+                <small>Com preço compatível</small><b id="budgetPriced">0</b>
+              </div>
+              <div class="budget-stat">
+                <small>Revisão pendente</small><b id="budgetPending">0</b>
+              </div>
+              <div class="budget-total">
+                <small>Custo direto preliminar · RJ 01/2026</small
+                ><b id="budgetTotal">R$ 0,00</b>
+              </div>
+            </div>
+            <div class="budget-actions">
+              <span class="budget-status" id="budgetStatus"></span>
+              <div class="budget-export-actions">
+                <button class="export" disabled="" id="budgetJustification">
+                  Baixar justificativa independente (.txt)</button
+                ><button class="export" disabled="" id="budgetExcel">
+                  Exportar orçamento Excel (.xlsx)
+                </button>
+              </div>
+            </div>
+            <section class="budget-abc" hidden="" id="budgetABC">
+              <div class="abc-head">
+                <div>
+                  <h3>Curva ABC dos itens</h3>
+                  <p>
+                    Classificação pelo custo direto calculado: A até 50%, B de
+                    50% a 80% e C de 80% a 100%.
+                  </p>
+                </div>
+                <div class="abc-legend">
+                  <span class="abc-A">A</span><span class="abc-B">B</span
+                  ><span class="abc-C">C</span>
+                </div>
+              </div>
+              <div
+                aria-label="Gráfico da curva ABC"
+                class="abc-chart"
+                id="budgetABCChart"
+                role="img"
+              ></div>
+            </section>
+            <div class="cost-table-wrap budget-table-wrap">
+              <table class="cost-table budget-table">
+                <thead>
+                  <tr>
+                    <th>Nº item</th>
+                    <th>Subgrupo</th>
+                    <th>Descrição do quantitativo</th>
+                    <th>Und.</th>
+                    <th>Quantidade</th>
+                    <th>Composição SICRO · catálogo</th>
+                    <th>Variáveis usadas na seleção</th>
+                    <th>PU · RJ 01/2026</th>
+                    <th>Custo direto</th>
+                    <th>Similaridade</th>
+                    <th>ABC</th>
+                    <th>Situação</th>
+                  </tr>
+                </thead>
+                <tbody id="budgetRows"></tbody>
+              </table>
+              <div class="empty" hidden="" id="budgetEmpty"></div>
+            </div>
+            <div
+              class="budget-selection-summary"
+              id="budgetSelectionSummary"
+            ></div>
+            <div class="note" id="budgetDisclaimer"></div>
+          </div>
+        </div>
+      </section>
+      <footer class="footer">
+        <span>Dados incorporados da aba DATASET_NLP da planilha fornecida.</span
+        ><span
+          >Classificação apresentada conforme registrada na base de
+          origem.</span
+        >
+      </footer>
+    </main>
+    <div
+      aria-labelledby="modalTitle"
+      aria-modal="true"
+      class="overlay"
+      id="overlay"
+      role="dialog"
+    >
+      <div class="modal">
+        <div class="modal-head">
+          <div>
+            <h2 id="modalTitle">Registro</h2>
+            <p id="modalSub"></p>
+          </div>
+          <button aria-label="Fechar" class="close" id="close">×</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
