@@ -1,46 +1,68 @@
-# INTERFACE
-Este repositório reúne o código-fonte da interface local desenvolvida como demonstrador de apoio à organização de quantitativos, mapeamentos de serviços, registros de custos e sugestões de classificação.
+# Construction Quantity and Cost Interface
 
-Interface local de apoio à organização de quantitativos e custos
+A local web demonstrator for organizing construction quantities, service mappings, cost records, and preliminary classification suggestions. It was used in a Brazilian road-earthwork case study connecting model-based quantity extraction, service classification, and cost references.
 
-Este repositório reúne o código-fonte da interface local desenvolvida como demonstrador de apoio à organização de quantitativos, mapeamentos de serviços, registros de custos e sugestões de classificação. A interface foi utilizada no estudo de caso de terraplenagem rodoviária descrito no artigo indicado ao final deste arquivo.
+> This is a research demonstrator, not a validated estimating system. Every suggested service, quantity, unit, and cost must be checked by a qualified professional before use in a budget or procurement decision.
 
-A ferramenta organiza informações para análise e pode apresentar sugestões de serviços e valores preliminares. As sugestões precisam ser conferidas por responsável técnico antes de qualquer uso em orçamento ou contratação.
+## What it demonstrates
 
-Funcionalidades
+- Search and organization of quantity records from the case study
+- Consultation of mappings between model items and services
+- Presentation of cost records and preliminary classification results
+- A preliminary direct-cost estimate for technical review
+- Translation of construction-informatics research into an inspectable local tool
 
-•Organiza dados de quantitativos associados ao estudo.
+The demonstrated version runs locally and does not query official cost databases in real time. Updating the data and checking compositions, units, quantities, and applicability conditions remain the user's responsibility.
 
-•Apoia a consulta de mapeamentos entre itens e serviços.
+## Run locally
 
-•Apresenta registros de custo e resultados preliminares de classificação.
+No build step or package installation is required. From the repository root, start a local static server:
 
-•Exibe uma estimativa preliminar de custo direto, sem substituir a análise técnica.
+```bash
+python -m http.server 8000
+```
 
-A versão demonstrada no estudo era local e não consultava em tempo real as bases oficiais de custos. A atualização dos dados e a conferência das composições, unidades, quantidades e condições de aplicação são responsabilidades dos usuários.
+Then open <http://localhost:8000> in a browser.
 
-Conteúdo do repositório
+## Repository structure
 
-• styles.css — estilos.
-• app.js — lógica da aplicação e dados incorporados no HTML original.
-•index.html — estrutura da interface
-•README.md — descrição e instruções do projeto.
+| File | Purpose |
+|---|---|
+| `index.html` | Interface structure |
+| `styles.css` | Presentation and layout |
+| `app.js` | Application logic and embedded case-study data |
+| `README.md` | Documentation and limitations |
 
-Limitações
+The embedded dataset makes the demonstrator self-contained, but it also makes `app.js` large. Separating data into JSON/CSV and splitting the logic into smaller modules is a planned maintainability improvement.
 
-A interface é um demonstrador local para consulta de dados e organização preliminar de quantitativos e custos de terraplenagem. As sugestões de composição e os valores apresentados dependem dos dados, mapeamentos e critérios incorporados à aplicação. Eles não substituem a análise técnica nem constituem validação independente de quantitativos, composições, preços ou orçamento.
+## Optional AI recommendation
 
-A demonstração foi feita em um estudo de caso. A aplicação em outros projetos, regiões, bases de custos ou versões de software não foi validada. Confira as unidades, os critérios de medição, as condições de execução e a compatibilidade dos preços antes de utilizar os resultados.
+The optional AI recommendation feature expects a backend service responding to `POST /api/recommend`. That backend is **not included** in this repository. Without it, AI recommendations are unavailable; the local interface features can still be inspected separately.
 
-A recomendação opcional por IA depende de um serviço de backend que responda a `POST /api/recommend`. Esse serviço não está incluído neste repositório. Sem ele, a recomendação por IA não estará disponível; os recursos locais da interface podem ser usados separadamente.
+## Limitations
 
-## Licença
+- Suggestions depend on the data, mappings, and criteria embedded in the application.
+- The interface does not independently validate quantities, compositions, prices, measurement rules, or budgets.
+- It was demonstrated in one road-earthwork case study. Use in other projects, regions, cost databases, or software versions has not been validated.
+- Units, measurement criteria, execution conditions, and price compatibility must be checked before any result is used.
 
-Este repositório ainda não possui uma licença de uso definida. O acesso público ao código não deve ser interpretado como autorização para reutilizá-lo, modificá-lo ou redistribuí-lo.
+## Related repositories
 
-Repositório relacionado
+- [GRAFO_DYNAMO](https://github.com/nicholasborges92/GRAFO_DYNAMO) — Dynamo graph used to extract quantities from a Civil 3D model
+- [auditoria_nlp_sicro](https://github.com/nicholasborges92/auditoria_nlp_sicro) — audit and text-classification baseline for SICRO records mapped to ABNT NBR 15965
 
-O grafo Dynamo utilizado para extrair quantitativos do modelo Civil 3D está disponível em: 
+## License
 
-https://github.com/nicholasborges92/GRAFO_DYNAMO.
+No license has been selected yet. Public access to the code should not be interpreted as permission to reuse, modify, or redistribute it.
 
+---
+
+## Resumo em português
+
+Este repositório reúne o código-fonte de uma interface local desenvolvida como demonstrador de apoio à organização de quantitativos, mapeamentos de serviços, registros de custos e sugestões preliminares de classificação. A interface foi utilizada em um estudo de caso de terraplenagem rodoviária.
+
+A ferramenta organiza informações para análise e pode apresentar sugestões de serviços e valores preliminares. Essas sugestões precisam ser conferidas por responsável técnico antes de qualquer uso em orçamento ou contratação. A versão demonstrada é local e não consulta bases oficiais de custos em tempo real.
+
+Para executar, inicie um servidor estático na raiz do repositório com `python -m http.server 8000` e acesse <http://localhost:8000>.
+
+A recomendação opcional por IA depende de um backend que responda a `POST /api/recommend`; esse serviço não está incluído neste repositório.
